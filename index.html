@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポートフォリオ</title>
+    <!-- Use Inter font for a modern look -->
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap)" rel="stylesheet">
+    <!-- Tailwind CSS for styling -->
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .card {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .section-title {
+            color: #f0f0f0;
+            border-left: 4px solid #4a90e2;
+            padding-left: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4a90e2;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #357bd9;
+        }
+        .demo-container {
+            position: relative;
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100%;
+            height: 300px; /* Adjust height for the demos */
+            margin-top: 1rem;
+        }
+        /* Mobile menu specific styles */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        /* Style for the typing game */
+        #typing-game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 1rem;
+            text-align: center;
+        }
+        #typing-word {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            white-space: pre;
+        }
+        #typing-input {
+            width: 80%;
+            max-width: 400px;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 2px solid #555;
+            background-color: #222;
+            color: #fff;
+            outline: none;
+        }
+        #typing-input:focus {
+            border-color: #4a90e2;
+        }
+        #result-message {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #4CAF50; /* Green for success */
+        }
+    </style>
+</head>
+<body class="bg-[#0d0d0d] text-gray-200">
+
+    <!-- Global Menu - Assumed from global_menu_js.html -->
+    <header class="bg-[#1a1a1a] p-4 shadow-lg fixed w-full z-50">
+        <nav class="flex items-center justify-between container">
+            <h1 class="text-xl font-bold text-white">ポートフォリオ</h1>
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-6 text-gray-300">
+                <li><a href="#about" class="hover:text-[#4a90e2] transition-colors">自己紹介</a></li>
+                <li><a href="#works" class="hover:text-[#4a90e2] transition-colors">JavaScriptで作った作品</a></li>
+            </ul>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-64 bg-[#1a1a1a] shadow-xl z-40 p-4 transform translate-x-full md:hidden">
+        <button id="close-menu-btn" class="absolute top-4 right-4 text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <ul class="mt-12 space-y-4 text-gray-300">
+            <li><a href="#about" class="block py-2 hover:text-[#4a90e2]">About</a></li>
+            <li><a href="#works" class="block py-2 hover:text-[#4a90e2]">Works</a></li>
+            <li><a href="#contact" class="block py-2 hover:text-[#4a90e2]">Contact</a></li>
+        </ul>
+    </div>
+
+    <main class="container py-24">
+        <!-- Hero Section -->
+        <section id="about" class="text-center mb-16">
+    <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">自己紹介</h2>
+    <div class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-12 max-w-4xl mx-auto">
+        <div class="w-48 h-48 rounded-full overflow-hidden border-4 border-[#4a90e2] shadow-lg flex-shrink-0">
+            <img src="img/IMG_mine.JPG" alt="自己紹介のポートレート" class="w-full h-full object-cover">
+        </div>
+        <div class="text-left">
+            <h3 class="text-2xl font-bold text-white mb-2">髙石 悠斗</h3>
+            <p class="text-lg text-gray-400">
+                朝日が差し込む部屋で優雅にコーヒーを嗜む生活を目標に生きています。
+            </p>
+        </div>
+    </div>
+</section>
+
+        <!-- Works Section -->
+        <section id="works">
+            <h2 class="text-2xl sm:text-3xl font-bold section-title mb-8">JavaScriptで作った作品</h2>
+
+            <!-- Card 1: Fireworks -->
+            <div class="card p-6 mb-8">
+                <h3 class="text-xl font-bold mb-2 text-white">1. Fireworks</h3>
+                <p class="text-gray-400 mb-4">
+                    <a href="https://red-saga-3792.catfood.jp/fireworks/">https://red-saga-3792.catfood.jp/fireworks/</a>
+                </p>
+                <div class="demo-container flex flex-col items-center justify-center p-4">
+                    <img src="img/fireworks.png" alt="hanabi" class="w-full h-auto rounded-lg mb-4">
+                </div>
+            </div>
+
+            <!-- Card 2: Tanabata -->
+            <div class="card p-6 mb-8">
+                <h3 class="text-xl font-bold mb-2 text-white">2. 七夕願い事メーカー</h3>
+                <p class="text-gray-400 mb-4">
+                    <a href="https://red-saga-3792.catfood.jp/tanabata/tanabata.html">https://red-saga-3792.catfood.jp/tanabata/tanabata.html</a>
+                </p>
+                <div class="demo-container flex flex-col items-center justify-center p-4">
+                    <img src="img/tanabata.png" alt="tanzaku" class="w-full h-auto rounded-lg mb-4">
+                </div>
+            </div>
+
+            <!-- Card 3: Global Menu -->
+            <div class="card p-6 mb-8">
+                <h3 class="text-xl font-bold mb-2 text-white">3. Global Menu</h3>
+                <p class="text-gray-400 mb-4">
+                    <a href="https://red-saga-3792.catfood.jp/global_menu_js.html">https://red-saga-3792.catfood.jp/global_menu_js.html</a>
+                </p>
+                <div class="demo-container flex flex-col items-center justify-center p-4">
+                    <img src="img/GM.png" alt="GM" class="w-full h-auto rounded-lg mb-4">
+                </div>
+            </div>
+
+            <!-- Card 4: 0514Takao -->
+            <div class="card p-6 mb-8">
+                <h3 class="text-xl font-bold mb-2 text-white">4. 高尾山フォト旅</h3>
+                <p class="text-gray-400 mb-4">
+                    <a href="https://red-saga-3792.catfood.jp/0514takao/">https://red-saga-3792.catfood.jp/0514takao/</a>
+                </p>
+                <div class="demo-container flex flex-col items-center justify-center p-4">
+                    <img src="img/IMGtakao.jpg" alt="高尾山の写真" class="w-full h-auto rounded-lg mb-4">
+                </div>
+            </div>
+
+            <!-- Card 5: Typing Game -->
+            <div class="card p-6 mb-8">
+                <h3 class="text-xl font-bold mb-2 text-white">5. Typing Game</h3>
+                <p class="text-gray-400 mb-4">
+                    <a href="https://red-saga-3792.catfood.jp/typinggame.html">https://red-saga-3792.catfood.jp/typinggame.html</a>
+                </p>
+                <div class="demo-container flex flex-col items-center justify-center p-4">
+                    <img src="img/typinggame.png" alt="TG" class="w-full h-auto rounded-lg mb-4">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- JavaScript for dynamic content and interactivity ---
+
+        // 1. Mobile Menu functionality (assumed from global_menu_js.html)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+            mobileMenu.classList.add('translate-x-0');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-0');
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+    </script>
+
+</body>
+</html>
